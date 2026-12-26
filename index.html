@@ -1,0 +1,1083 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>宠物电商工作台 · 抖音内容电商代运营版</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c43c29'/%3E%3Ccircle cx='11' cy='11' r='2.6' fill='white'/%3E%3Ccircle cx='21' cy='11' r='2.6' fill='white'/%3E%3Ccircle cx='7.5' cy='17' r='2.2' fill='white'/%3E%3Ccircle cx='24.5' cy='17' r='2.2' fill='white'/%3E%3Cellipse cx='16' cy='21' rx='5.5' ry='4.2' fill='white'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f5f3ef;--card:#ffffff;--ink:#1c1b1a;--mute:#726c65;--line:#e8e3dc;--soft:#f2efe9;
+  --red:#c43c29;--red2:#df5a46;--red-soft:#fcebe8;--yellow:#ffd24a;--warn-bg:#fff6df;--warn-ink:#785100;
+  --good:#198754;--good-soft:#e6f4ec;--blue:#1d5bbf;--blue-soft:#e8f0fe;--purple:#6d3cc7;--purple-soft:#f1ebfc;
+  --shadow:0 1px 2px rgba(30,20,10,.04),0 8px 24px rgba(30,20,10,.06);
+  --hero1:#1b1716;--hero2:#b53827;
+}
+:root[data-theme="dark"]{
+  --bg:#131111;--card:#1d1a19;--ink:#f4f0eb;--mute:#a39c94;--line:#2e2926;--soft:#25211e;
+  --red:#e35b48;--red2:#f1705e;--red-soft:#3a1f1b;--warn-bg:#332811;--warn-ink:#f2ce7b;
+  --good:#46c382;--good-soft:#152f20;--blue:#6da1ff;--blue-soft:#19273d;--purple:#b08cff;--purple-soft:#281e3d;
+  --shadow:0 1px 3px rgba(0,0,0,.35);--hero1:#0e0c0c;--hero2:#89291f;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+svg.i{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* 顶栏 */
+.top{position:sticky;top:0;z-index:30;background:linear-gradient(90deg,#9e2619,#c83b2b 55%,#df6250);color:#fff;box-shadow:0 2px 14px rgba(110,20,10,.18)}
+.top .in{max-width:1280px;margin:0 auto;padding:11px 24px;display:flex;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.logo .mk{width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.18);display:grid;place-items:center}
+.logo b{font-size:18px;letter-spacing:.4px}
+.logo span{font-size:12px;opacity:.85;background:rgba(0,0,0,.18);padding:2px 8px;border-radius:999px}
+.sep{width:1px;height:20px;background:rgba(255,255,255,.25)}
+.nav{display:flex;gap:2px;background:rgba(0,0,0,.16);padding:3px;border-radius:999px}
+.nav button{border:0;background:transparent;color:#fff;padding:6px 11px;border-radius:999px;display:flex;gap:5px;align-items:center;font-weight:600;font-size:12.5px;white-space:nowrap;transition:background .15s}
+.nav button:hover:not(.on){background:rgba(255,255,255,.1)}
+.nav button.on{background:#fff;color:var(--red)}
+.top .sp{flex:1}
+.search{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26);border-radius:999px;padding:5px 12px;width:180px}
+.search input{border:0;background:transparent;color:#fff;outline:0;width:100%;font-size:12.5px}
+.search input::placeholder{color:rgba(255,255,255,.72)}
+.tbtn{border:1px solid rgba(255,255,255,.38);background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;white-space:nowrap;display:flex;gap:5px;align-items:center}
+.tbtn:hover{background:rgba(255,255,255,.22)}
+.dot{width:7px;height:7px;border-radius:50%;background:#5ef29b;display:inline-block}
+
+main{max-width:1280px;margin:0 auto;padding:18px 24px 44px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+
+/* 顶部工作区状态栏 */
+.bar{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin-bottom:16px;font-size:13px;box-shadow:var(--shadow);flex-wrap:wrap}
+.bar .pill{background:var(--red-soft);color:var(--red);font-weight:700;padding:3px 10px;border-radius:999px;font-size:12px;display:inline-flex;align-items:center;gap:5px}
+.bar .shop-sel{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:8px;padding:4px 10px;font-weight:600;font-size:13px}
+.bar .sp{flex:1}
+.bar .meta{color:var(--mute);font-size:12.5px}
+
+/* 主视觉 Hero */
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:32px 38px;background:radial-gradient(120% 140% at 100% 100%,var(--hero2),var(--hero1) 62%);color:#fff;display:grid;grid-template-columns:1.3fr 1fr;gap:24px;margin-bottom:18px}
+.chip{display:inline-flex;gap:6px;align-items:center;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.09);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:600}
+.hero h1{font-size:34px;line-height:1.25;margin:14px 0 16px;letter-spacing:.5px}
+.hero h1 em{font-style:normal;color:var(--yellow);display:block;margin-top:4px}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap}
+.cta{border:0;background:var(--red2);color:#fff;border-radius:999px;padding:10px 20px;font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;gap:8px;box-shadow:0 8px 20px rgba(200,53,44,.38)}
+.cta:hover{filter:brightness(1.06)}
+.cta2{border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:10px 18px;font-weight:600;font-size:13.5px;display:inline-flex;align-items:center;gap:7px}
+.cta2:hover{background:rgba(255,255,255,.18)}
+.hero .hint{color:rgba(255,255,255,.68);font-size:13px;margin:14px 0 16px}
+.feats{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12.5px;color:rgba(255,255,255,.9)}
+.feats span{display:flex;gap:5px;align-items:center}
+.feats svg{color:var(--yellow)}
+.stack{position:relative;min-height:244px}
+.pc{position:absolute;width:194px;background:#fff;color:#1c1b1a;border-radius:16px;padding:10px;box-shadow:0 18px 40px rgba(0,0,0,.38);transition:transform .2s;cursor:pointer}
+.pc:hover{z-index:5;transform:translateY(-6px) scale(1.02)!important}
+.pc img{width:100%;aspect-ratio:1.05;object-fit:cover;border-radius:10px;display:block}
+.pc b{display:block;font-size:13px;margin:8px 2px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc small{display:flex;justify-content:space-between;color:#726c65;font-size:12px;margin:0 2px}
+.pc small i{font-style:normal;color:#198754;font-weight:700}
+.pc:nth-child(1){left:0;top:30px;transform:rotate(-7deg)}
+.pc:nth-child(2){left:25%;top:0;transform:rotate(2.5deg);z-index:2}
+.pc:nth-child(3){left:50%;top:34px;transform:rotate(9deg)}
+
+/* 细分赛道胶囊 + 7格指标卡 */
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px;align-items:center}
+.cat{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;display:flex;gap:8px;align-items:center;transition:all .15s}
+.cat:hover:not(.on){border-color:var(--red)}
+.cat small{color:var(--mute);font-weight:600;font-size:12px}
+.cat.on{background:var(--red);border-color:var(--red);color:#fff}
+.cat.on small{color:rgba(255,255,255,.84)}
+.stats{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:13px 15px}
+.st b{display:block;font-size:22px;font-variant-numeric:tabular-nums;line-height:1.22;margin-bottom:2px}
+.st span{color:var(--mute);font-size:12px}
+.st.hot b{color:var(--red)}
+.st.good b{color:var(--good)}
+
+/* 分节标题与赛道卡片 */
+.sec{display:flex;align-items:center;gap:9px;margin:24px 0 12px}
+.sec h2{font-size:18px;margin:0}
+.sec svg{color:var(--red);width:19px;height:19px}
+.sec .sp{flex:1}
+.sec .more{color:var(--mute);font-size:13px;font-weight:600;cursor:pointer}
+.sec .more:hover{color:var(--red)}
+.grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.look{padding:16px 17px;cursor:pointer;transition:transform .15s,border-color .15s;display:flex;flex-direction:column}
+.look:hover{transform:translateY(-2px);border-color:var(--red)}
+.look.active{border-color:var(--red);box-shadow:0 0 0 1px var(--red),var(--shadow)}
+.look .hd{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.look .ic{width:28px;height:28px;border-radius:8px;background:var(--red-soft);color:var(--red);display:grid;place-items:center;flex:none}
+.look h3{margin:0;font-size:14.5px;white-space:nowrap}
+.look .tag{margin-left:auto;font-size:11px;color:var(--mute);background:var(--soft);padding:2px 6px;border-radius:6px;white-space:nowrap}
+.look p{margin:4px 0;font-size:12.5px;color:var(--mute)}
+.look p b{color:var(--ink)}
+.look .best{display:flex;gap:9px;align-items:center;margin-top:auto;padding-top:10px;border-top:1px dashed var(--line)}
+.look .best img{width:42px;height:42px;border-radius:8px;object-fit:cover;flex:none}
+.look .best div{min-width:0}
+.look .best b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 表格与筛选工具栏 */
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:13px 16px;border-bottom:1px solid var(--line)}
+.tools h3{margin:0 6px 0 0;font-size:15.5px}
+.tools label{color:var(--mute);font-size:13px;display:flex;gap:6px;align-items:center;cursor:pointer}
+.tools select{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:8px;padding:4px 10px;font-size:12.5px}
+.tools .sp{flex:1}
+.tools .cnt{color:var(--mute);font-size:12.5px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:12px;color:var(--mute);font-weight:700;white-space:nowrap;background:var(--soft);user-select:none}
+th[data-s]{cursor:pointer}
+th[data-s]:hover{color:var(--red)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:hover{background:var(--soft)}
+tbody tr:last-child td{border-bottom:0}
+tr.new td:first-child{box-shadow:inset 3px 0 0 var(--red)}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:700;white-space:nowrap}
+.b-red{background:var(--red-soft);color:var(--red)}
+.b-good{background:var(--good-soft);color:var(--good)}
+.b-blue{background:var(--blue-soft);color:var(--blue)}
+.b-purple{background:var(--purple-soft);color:var(--purple)}
+.b-warn{background:var(--warn-bg);color:var(--warn-ink)}
+.pimg{width:46px;height:46px;border-radius:9px;object-fit:cover;flex:none;border:1px solid var(--line)}
+.pname{max-width:320px;font-weight:600}
+.mute{color:var(--mute);font-size:12px;font-weight:400}
+.act-btn{border:1px solid var(--red);background:var(--red-soft);color:var(--red);border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.act-btn:hover{background:var(--red);color:#fff}
+.empty{text-align:center;padding:42px;color:var(--mute)}
+
+/* 店播排品与合规面板 */
+.slot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:16px}
+.slot-card{border:1px solid var(--line);border-radius:14px;padding:14px 15px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.slot-card .st-top{display:flex;justify-content:space-between;align-items:center}
+.slot-card h4{margin:0;font-size:14.5px}
+.slot-card .price-row{display:flex;align-items:baseline;gap:8px}
+.slot-card .price-row b{font-size:20px;color:var(--red);font-variant-numeric:tabular-nums}
+.slot-card .kv{font-size:12.5px;color:var(--mute);line-height:1.5}
+.slot-card .kv strong{color:var(--ink)}
+.qa-list{padding:14px 18px;display:flex;flex-direction:column;gap:12px}
+.qa-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.qa-item .q{font-weight:700;font-size:13.5px;margin-bottom:5px;display:flex;align-items:center;gap:6px}
+.qa-item .a{font-size:13px;color:var(--mute);line-height:1.55}
+.comp-box{padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.comp-box textarea{width:100%;min-height:94px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 12px;resize:vertical;line-height:1.55}
+.sample-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.s-chip{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:3px 10px;font-size:12px}
+.s-chip:hover{border-color:var(--red);color:var(--red)}
+.comp-res{border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.6}
+.hit-item{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:3px}
+
+/* 弹窗（AI拆脚本 + 数据自动化配置） */
+.mask{position:fixed;inset:0;background:rgba(18,12,10,.52);display:none;align-items:flex-start;justify-content:center;z-index:60;padding:44px 16px;overflow:auto;backdrop-filter:blur(2px)}
+.mask.on{display:flex}
+.dlg{background:var(--card);color:var(--ink);border-radius:20px;width:100%;max-width:760px;padding:24px 28px;box-shadow:0 30px 80px rgba(0,0,0,.38);border:1px solid var(--line)}
+.dlg-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.dlg-hd h2{margin:0;font-size:19px;line-height:1.35}
+.close-x{border:1px solid var(--line);background:var(--soft);color:var(--ink);width:32px;height:32px;border-radius:50%;font-size:16px;display:grid;place-items:center;flex:none}
+.timeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.tl-step{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px}
+.tl-step .tm{font-size:11.5px;font-weight:800;color:var(--red);text-transform:uppercase;margin-bottom:4px;display:flex;justify-content:space-between}
+.tl-step p{margin:0;font-size:13px;line-height:1.55}
+.dlg-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.dbox{border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.6}
+.btns{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.b1{border:0;background:var(--red);color:#fff;border-radius:10px;padding:9px 18px;font-weight:700}
+.b2{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 16px;font-weight:600}
+pre{background:#1b1817;color:#f4f0eb;border-radius:12px;padding:12px 14px;font-size:12px;white-space:pre-wrap;word-break:break-all;margin:8px 0 0}
+footer{max-width:1280px;margin:0 auto;padding:0 24px 40px;color:var(--mute);font-size:12px;line-height:1.8}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-size:13px;font-weight:600;display:none;z-index:80}
+
+@media (max-width:1100px){
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .grid5{grid-template-columns:repeat(2,1fr)}
+  .slot-grid{grid-template-columns:repeat(2,1fr)}
+  .hero{grid-template-columns:1fr}.stack{display:none}
+}
+@media (max-width:740px){
+  .grid2,.grid3,.timeline,.dlg-cols,.slot-grid{grid-template-columns:1fr}
+  .top .in{flex-wrap:wrap}.nav{order:3;width:100%;overflow-x:auto}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="in">
+  <div class="logo">
+    <div class="mk">
+      <svg class="i" viewBox="0 0 24 24"><circle cx="8" cy="8" r="2"/><circle cx="16" cy="8" r="2"/><circle cx="4.5" cy="13" r="1.7"/><circle cx="19.5" cy="13" r="1.7"/><ellipse cx="12" cy="16.5" rx="4.5" ry="3.5"/></svg>
+    </div>
+    <b>宠物电商工作台</b>
+    <span>抖音内容电商代运营版</span>
+  </div>
+  <div class="sep"></div>
+  <nav class="nav" id="nav"></nav>
+  <div class="sp"></div>
+  <label class="search">
+    <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="搜商品、卖点、视频标题、达人">
+  </label>
+  <button class="tbtn" id="btnTheme" title="切换浅色或深色界面"><span id="themeTxt">深色视图</span></button>
+  <button class="tbtn" id="btnFlow"><span class="dot"></span><span>数据与自动化</span></button>
+</div></header>
+
+<main>
+  <div class="bar">
+    <span class="pill">代运营服务商视图</span>
+    <span>当前服务视角：</span>
+    <select class="shop-sel" id="shopSel">
+      <option value="all">宠物行业大盘 + 托管 6 店汇总（周度实盘沙盘）</option>
+      <option value="catfood">托管项目 A · 鲜肉烘焙猫粮旗舰店</option>
+      <option value="clean">托管项目 B · 净味植物猫砂专营店</option>
+      <option value="health">托管项目 C · 宠医严选营养保健店</option>
+      <option value="smart">托管项目 D · 智能养宠生活电器店</option>
+    </select>
+    <span class="sp"></span>
+    <span class="meta">统计周期：近 7 天滚动窗口（2026.12.19 至 12.25） · 演示沙盘样本，支持 JSON 导入实盘</span>
+  </div>
+
+  <section id="hero"></section>
+  <div class="cats" id="cats"></div>
+  <div class="stats" id="stats"></div>
+  <section id="view"></section>
+</main>
+
+<footer id="foot"></footer>
+
+<!-- 爆款脚本 AI 拆解弹窗 -->
+<div class="mask" id="scriptMask"><div class="dlg" id="scriptDlg"></div></div>
+
+<!-- 数据与自动化流水线弹窗 -->
+<div class="mask" id="flowMask"><div class="dlg">
+  <div class="dlg-hd">
+    <div>
+      <h2>代运营多店数据接入与 AI 日常作业流</h2>
+      <div class="mute" style="margin-top:4px">对接星图宠物榜单、抖音电商罗盘、精选联盟达人库与巨量百应店播数据，本地定时汇总。</div>
+    </div>
+    <button class="close-x" onclick="closeMasks()">×</button>
+  </div>
+  <div class="dlg-cols">
+    <div class="dbox" style="background:var(--soft)">
+      <b>1. 每日定时拉取范围（08:30 自动执行）</b>
+      <div style="margin-top:6px">
+        · 星图与精选联盟：猫主粮、犬主粮、猫砂清洁、营养保健、智能用品 5 个二级赛道<br>
+        · 爆款雷达阈值：近 7 天 GPM ≥ ¥1,200 或 3 秒留存 ≥ 45% 自动入库转写<br>
+        · 达人寄样台账：自动比对已寄样达人近 7 天是否挂载店铺商品链接
+      </div>
+    </div>
+    <div class="dbox" style="background:var(--good-soft);color:var(--ink)">
+      <b style="color:var(--good)">2. AI 编导与审稿自动产出</b>
+      <div style="margin-top:6px">
+        · 新上榜高转化带货视频自动拆出 0-3s 钩子、实验动作与促单机制<br>
+        · 自动过滤宠物医疗越界词（猫藓治疗、消炎、根治掉毛等）与极限词<br>
+        · 生成各托管品牌店《每日选品跟拍与店播复盘简报》推送飞书群
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:14px">
+    <b style="font-size:13px">本地数据刷新与构建命令预览：</b>
+    <pre id="flowCmd">python3 scripts/pull_pet_douyin.py --cats 猫主粮 犬主粮 猫砂清洁 营养保健 智能用品 --days 7
+python3 scripts/extract_high_gpm_scripts.py --min-gpm 1200 --compliance-check pet
+python3 scripts/build_workbench.py --push-feishu-digest</pre>
+  </div>
+  <div class="btns">
+    <label class="b2" style="display:inline-flex;align-items:center;gap:6px">
+      导入店铺 JSON 数据 <input type="file" id="jsonFile" accept=".json" hidden>
+    </label>
+    <button class="b2" onclick="copyText(document.getElementById('flowCmd').textContent,'自动化同步命令已复制')">复制运行命令</button>
+    <button class="b1" onclick="closeMasks()">完成</button>
+  </div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* 生成高清离线 SVG 商品包装缩略图，零外链依赖 */
+function svgThumb(bg1, bg2, tag, title, iconType){
+  const icons = {
+    bag:`<rect x="34" y="26" width="52" height="68" rx="8" fill="rgba(255,255,255,.92)"/><path d="M38 36h44" stroke="${bg1}" stroke-width="3"/><circle cx="60" cy="58" r="11" fill="${bg2}" opacity=".25"/><circle cx="60" cy="58" r="5" fill="${bg1}"/>`,
+    box:`<rect x="28" y="34" width="64" height="56" rx="7" fill="rgba(255,255,255,.92)"/><path d="M28 48h64" stroke="${bg1}" stroke-width="3"/><rect x="46" y="58" width="28" height="14" rx="4" fill="${bg1}" opacity=".85"/>`,
+    bottle:`<rect x="48" y="20" width="24" height="10" rx="3" fill="#fff"/><rect x="40" y="30" width="40" height="64" rx="11" fill="rgba(255,255,255,.94)"/><rect x="45" y="48" width="30" height="24" rx="4" fill="${bg1}" opacity=".85"/>`,
+    device:`<circle cx="60" cy="58" r="30" fill="rgba(255,255,255,.94)"/><circle cx="60" cy="56" r="17" fill="${bg1}" opacity=".85"/><rect x="42" y="84" width="36" height="8" rx="4" fill="rgba(255,255,255,.9)"/>`
+  };
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
+    <rect width="120" height="120" rx="18" fill="url(#g)"/>
+    ${icons[iconType]||icons.bag}
+    <rect x="10" y="10" width="52" height="18" rx="9" fill="rgba(0,0,0,.28)"/>
+    <text x="36" y="22.5" font-size="10" font-family="PingFang SC,sans-serif" font-weight="700" fill="#fff" text-anchor="middle">${tag}</text>
+    <text x="60" y="109" font-size="10.5" font-family="PingFang SC,sans-serif" font-weight="700" fill="#fff" text-anchor="middle">${title}</text>
+  </svg>`;
+  return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+}
+
+const DATA = {
+  cats: {
+    "猫主粮": {
+      board: "高复购核心盘",
+      insight: "低温烘焙粮与试吃装锁客机制占前 10 爆品中的 7 席，配方透明实测与软便改善对比视频千次播放成交最高。",
+      stats: { authors: 68, new_top20: 6, videos: 214, avg_gpm: 1680, products: 49, avg_comm: "24%", gmv: 4280000 },
+      products: [
+        { name: "90%鲜鸡肉低温烘焙全价猫粮 1.5kg×2袋（赠50g试吃包）", tag: "试吃引流+正装锁客", points: "单一鲜鸡肉源 · 胃蛋白酶消化率94.2% · 不吃包退", price: 138, gmv: 965000, comm: 25, roi: 1.85, videos: 46, short_pct: 0.64, card_pct: 0.14, high: true, img: svgThumb("#c43c29","#e87a5d","烘焙主粮","90%鲜鸡肉烘焙","bag") },
+        { name: "冻干生骨肉双拼全价成猫粮 2kg×2囤货装", tag: "店播利润套组", points: "6%主食冻干桶装双拼 · 挑嘴猫适口性实拍", price: 169, gmv: 742000, comm: 28, roi: 1.72, videos: 35, short_pct: 0.55, card_pct: 0.18, high: true, img: svgThumb("#9d2f22","#d45b3e","冻干双拼","生骨肉双拼4kg","bag") },
+        { name: "幼猫离乳期羊奶肉松全价烘焙粮 1.5kg", tag: "精准人群切入", points: "2-12月龄幼猫颗粒酥脆 · 乳铁蛋白添加", price: 109, gmv: 518000, comm: 26, roi: 1.80, videos: 29, short_pct: 0.71, card_pct: 0.12, high: true, img: svgThumb("#d96b27","#f09c42","幼猫专研","羊奶幼猫烘焙粮","bag") },
+        { name: "乌鸡蔓越莓全价风干主食猫粮 1.2kg", tag: "达人种草主推", points: "72℃慢风干锁鲜 · 泌尿饮水关怀卖点", price: 158, gmv: 386000, comm: 30, roi: 1.65, videos: 22, short_pct: 0.68, card_pct: 0.11, high: true, img: svgThumb("#7d2e68","#b54e96","风干主粮","乌鸡蔓越莓风干","bag") },
+        { name: "全价主食猫条尝鲜礼盒 15g×30支", tag: "9.9-29.9憋单引流", points: "主食级营养指标 · 骗水喂药场景切入", price: 29.9, gmv: 312000, comm: 20, roi: 2.35, videos: 41, short_pct: 0.52, card_pct: 0.29, high: false, img: svgThumb("#b84b39","#e3816b","引流爆款","主食猫条30支","box") },
+        { name: "室内成猫低敏单一鸭肉配方猫粮 2kg", tag: "搜索商品卡常青", points: "无谷低敏单一肉源 · 泪痕饮食管理", price: 98, gmv: 264000, comm: 22, roi: 2.10, videos: 17, short_pct: 0.44, card_pct: 0.36, high: false, img: svgThumb("#3b6e5c","#5ca38a","单一鸭肉","低敏鸭肉成猫粮","bag") }
+      ],
+      videos: [
+        {
+          title: "三只布偶换粮期软便反复？连喂14天鲜肉烘焙粮铲屎官实测记录",
+          model: "痛点实测", author: "阿泽养了三只猫", play: 842000, stay3s: 0.524, finish: 0.286, gpm: 2180, gmv: 183500, prod: "90%鲜鸡肉低温烘焙全价猫粮 1.5kg×2袋", high: true,
+          script: {
+            hook: "【0-3秒】特写铲屎官捏着纸巾叹气+猫砂盆打码画面。首句台词：“养长毛猫最怕换季换粮软便粘毛，这半个月我把家里三只猫的碗全换成了同一款烘焙粮。”",
+            proof: "【4-15秒】手捏猫粮颗粒展示干爽不油黑下巴，同框弹出SGS胃蛋白酶消化率94.2%检测页特写，三只布偶埋头抢食原声收音。",
+            offer: "【16-26秒】拆开快递箱展示两大袋正装+独立50g试吃包：“先拆小袋试吃，主子不爱吃正装原封直接退，运费险全包。”",
+            cta: "【27-33秒】左下角小黄车指引导航：“趁品牌本周冲榜机制还在，多猫家庭直接锁两袋囤货装。”",
+            tips: "实拍颗粒手捏干爽度对比油腻膨化粮（纸巾按压无油印）能把 3 秒留存拉升至 50% 以上；收音保留猫咪咀嚼咔嚓声。",
+            safe: "已规避“治疗肠炎/止泻药效”等医疗越界词，统一采用“玻璃胃换粮好吸收、便便成型度实测”合规表述。"
+          }
+        },
+        {
+          title: "配料表第一位写鲜鸡肉就够了？教你看懂猫粮检测报告里的3个硬指标",
+          model: "配方科普", author: "林医生讲宠粮", play: 615000, stay3s: 0.489, finish: 0.342, gpm: 1940, gmv: 119300, prod: "90%鲜鸡肉低温烘焙全价猫粮 1.5kg×2袋", high: true,
+          script: {
+            hook: "【0-3秒】红笔在三张猫粮背标上画圈。首句台词：“看猫粮检测报告除了核对粗蛋白数字，更要看下面这三行实测消化指标。”",
+            proof: "【4-16秒】逐一对比鲜肉投料占比、胃蛋白酶消化率、黄曲霉毒素零检出批次报告，镜头拉近到批号二维码可扫码查验。",
+            offer: "【17-25秒】倒出猫粮与冻干标准定量杯：“算下来单斤不到23元，同档位鲜肉烘焙粮里性价比极稳。”",
+            cta: "【26-30秒】口播引导：“家里猫挑嘴或者下巴爱出油的，点左下角先领试吃装组合。”",
+            tips: "科普号出镜建议穿纯色POLO衫或实验围裙（勿穿印有医院公章白大褂以防平台医疗资质拦截），节奏控制在1.25倍速。",
+            safe: "已核验“零检出”仅针对附带同批次报告的黄曲霉毒素B1单项并打上报告编号字幕，不泛称“绝对无毒”。"
+          }
+        },
+        {
+          title: "沉浸式给猫舍12只小猫做晚饭：羊奶烘焙粮泡软拌主食猫条",
+          model: "沉浸式喂养", author: "橘子繁育日记", play: 530000, stay3s: 0.461, finish: 0.315, gpm: 1520, gmv: 80500, prod: "幼猫离乳期羊奶肉松全价烘焙粮 1.5kg", high: true,
+          script: {
+            hook: "【0-3秒】12只幼猫排排坐围着不锈钢餐盘喵喵叫，ASMR原声开场无背景音乐。",
+            proof: "【4-15秒】40℃温水30秒泡软烘焙粮颗粒，展示酥脆易泡开质地，小猫大口进食无剩粮。",
+            offer: "【16-24秒】字幕花字打出“2-12月龄离乳期至成猫过渡专用，高能量密度长肉期配方”。",
+            cta: "【25-30秒】自然收尾：“刚接小猫回家不知道喂什么的，同款小袋装挂在左下角。”",
+            tips: "ASMR沉浸喂养视频前5秒不要加人声口播，纯靠奶猫叫声+倒粮声留人，第6秒再切入画外音介绍离乳期痛点。",
+            safe: "画面无活体售卖导流信息，严禁在字幕和口播中出现“买猫私信”以防触发抖音宠物活体违规引流处罚。"
+          }
+        },
+        {
+          title: "把市面上5款热门双拼粮倒在5个碗里，我家挑嘴猪咪先吃哪一碗？",
+          model: "多碗盲测", author: "胖虎测评日记", play: 492000, stay3s: 0.502, finish: 0.264, gpm: 1390, gmv: 68400, prod: "冻干生骨肉双拼全价成猫粮 2kg×2囤货装", high: false,
+          script: {
+            hook: "【0-3秒】俯拍5只贴着A/B/C/D/E标签的猫碗一字排开，猫咪入画闻味选择。",
+            proof: "【4-14秒】倍速快进猫咪率先吃空C碗冻干与烘焙颗粒，切近景捏碎大块生骨肉冻干看纤维纹理。",
+            offer: "【15-24秒】揭晓C碗配方与单斤克重价格，展示大桶密封锁鲜包装防潮设计。",
+            cta: "【25-30秒】引导领券下单2袋囤货装加赠冻干试吃杯。",
+            tips: "盲测竞品碗一律撕除包装只标字母，不点名贬低同行品牌，规避商业诋毁投诉风险。",
+            safe: "合规通过：未出现竞品商标特写与拉踩字眼。"
+          }
+        }
+      ],
+      authors: [
+        { rank: 1, name: "阿泽养了三只猫", persona: "多猫家庭痛点实测", fans: 685000, portrait: "养猫 91% · 一二线女性 74%", gmv: 462000, gpm: 2180, comm: "25% + 坑位免", status: "已出片投流中", new: false },
+        { rank: 2, name: "林医生讲宠粮", persona: "宠物营养配方拆解", fans: 1120000, portrait: "成分党养宠人 88%", gmv: 389000, gpm: 1940, comm: "25%", status: "已出片投流中", new: false },
+        { rank: 3, name: "喵呜研究所小周", persona: "黑下巴/软便喂养日记", fans: 246000, portrait: "养猫新手 84%", gmv: 274000, gpm: 2310, comm: "28%", status: "高潜新上榜·待建联", new: true },
+        { rank: 4, name: "橘子繁育日记", persona: "沉浸式多幼猫喂食", fans: 418000, portrait: "幼猫家长 79%", gmv: 215000, gpm: 1520, comm: "25%", status: "已寄样催片", new: false },
+        { rank: 5, name: "布偶妹妹糯米", persona: "高颜值萌宠日常+好物", fans: 193000, portrait: "养猫 89% · 24-35岁 68%", gmv: 168000, gpm: 1760, comm: "26%", status: "高潜新上榜·待建联", new: true },
+        { rank: 6, name: "胖虎测评日记", persona: "适口性盲测与开箱", fans: 530000, portrait: "多猫囤货族 82%", gmv: 152000, gpm: 1390, comm: "24%", status: "店播混播已排期", new: false }
+      ],
+      live: {
+        slots: [
+          { role: "引流憋单款", badge: "b-blue", name: "全价主食猫条体验盒 10支", price: "¥9.9", duration: "每30分钟闪购3分钟", rate: "点击-成交 18.4%", hook: "新粉进直播间点关注领券，每人限拍1盒骗水试吃，拉高直播间互动停留与成交密度。" },
+          { role: "爆款走量款", badge: "b-red", name: "90%鲜鸡肉低温烘焙猫粮 1.5kg", price: "¥75", duration: "循环主讲 12分钟/轮", rate: "点击-成交 9.6%", hook: "现场拿吸油纸按压猫粮颗粒对比普通膨化粮，承诺拆封先喂50g试吃包，不吃正装包退。" },
+          { role: "利润囤货组", badge: "b-good", name: "鲜肉烘焙猫粮 1.5kg×4袋家庭装", price: "¥268", duration: "整点福袋后承接 8分钟", rate: "点击-成交 6.2%", hook: "多猫家庭折合67元/袋，加赠主食罐4罐+密封储粮勺，拉升单场客单价与千川投产比。" },
+          { role: "连带凑单款", badge: "b-purple", name: "植物纤维温和排毛化毛膏 120g", price: "¥39", duration: "副播穿插顺带 4分钟", rate: "连带加购率 14.5%", hook: "换毛季搭配主粮凑满300减30门槛，不额外占投流预算纯提毛利。" }
+        ],
+        qas: [
+          { q: "布偶肠胃弱，换这款烘焙粮会不会软便？", a: "咱们每单都随箱附赠独立50g试吃包和7天科学换粮卡。前3天用25%新粮混旧粮过渡，这款实测胃蛋白酶消化率94.2%，颗粒不喷油脂更好吸收；万一主子吃不惯，正装没拆封直接退全款，运费险我们出。" },
+          { q: "3个月大的小奶猫能吃吗？颗粒硬不硬？", a: "全价配方从离乳期到成猫都能吃。90℃低温慢焙出来的颗粒是酥脆质地，小奶猫乳牙一咬就碎，不需要专门泡软，还能顺带帮小猫练习咀嚼。" },
+          { q: "生产日期新鲜吗？保质期多久？", a: "今天直播间发出的全部是近30天内刚下线的新批次，未拆封保质期18个月；采用1.5kg小袋铝箔避光独立包装，吃一袋开一袋不容易受潮氧化。" }
+        ]
+      }
+    },
+
+    "犬主粮": {
+      board: "中大袋囤货盘",
+      insight: "中大型犬 8-10kg 大包装囤货装复购周期稳定，小型犬泪痕饮食清火配方在短视频搜索词成交占比突出。",
+      stats: { authors: 44, new_top20: 4, videos: 138, avg_gpm: 1490, products: 36, avg_comm: "22%", gmv: 2860000 },
+      products: [
+        { name: "鸭肉梨清火低敏小型犬烘焙粮 2.5kg×2袋（泰迪比熊专研）", tag: "痛点大单品", points: "单一鸭肉+冻干雪梨粒 · 清淡低盐饮食管理", price: 159, gmv: 780000, comm: 25, roi: 1.92, videos: 33, short_pct: 0.67, card_pct: 0.16, high: true, img: svgThumb("#2c6e91","#4fa3cc","鸭肉梨配方","小型犬清火烘焙","bag") },
+        { name: "中大型犬关节呵护鲜肉犬粮 10kg大袋装（含软骨素）", tag: "高客单高复购", points: "金毛拉布拉多月囤装 · 添加绿唇贻贝与软骨素", price: 249, gmv: 695000, comm: 26, roi: 1.78, videos: 27, short_pct: 0.58, card_pct: 0.22, high: true, img: svgThumb("#8c4a27","#c47247","10kg大袋","中大型犬软骨素","bag") },
+        { name: "风干牛肉双拼全犬种主粮 4kg×2袋", tag: "店播走量主力", points: "大块冻干牛肝牛肉粒 · 挑食狗狗拌粮救星", price: 188, gmv: 462000, comm: 25, roi: 1.88, videos: 24, short_pct: 0.51, card_pct: 0.20, high: true, img: svgThumb("#a63626","#d95f4c","牛肉双拼","风干牛肉犬粮8kg","bag") },
+        { name: "老年犬低脂高纤易咀嚼主粮 5kg（7岁以上专研）", tag: "蓝海细分高投产", points: "粗脂肪≤10%控重配方 · 环形酥脆易咬颗粒", price: 168, gmv: 294000, comm: 28, roi: 1.62, videos: 16, short_pct: 0.72, card_pct: 0.15, high: true, img: svgThumb("#5b527a","#8378ab","老年犬专研","7岁+低脂酥脆粮","bag") }
+      ],
+      videos: [
+        {
+          title: "养比熊最烦眼周两条红印子？换掉重油重盐粮30天真实饮食记录",
+          model: "前后对比实拍", author: "棉花糖比熊妈妈", play: 580000, stay3s: 0.510, finish: 0.295, gpm: 1820, gmv: 105500, prod: "鸭肉梨清火低敏小型犬烘焙粮 2.5kg×2袋", high: true,
+          script: {
+            hook: "【0-3秒】比熊凑近镜头歪头杀，左右分屏展示上个月饮食调整前后的干净眼周毛发。",
+            proof: "【4-15秒】倒出鸭肉梨烘焙粮，挑出看得见的冻干梨丁，展示水溶性氯化物（盐分）实测仅0.45%报告。",
+            offer: "【16-25秒】2.5kg×2袋够10斤小狗吃两个半月，随箱送试吃装200g。",
+            cta: "【26-31秒】引导泰迪、比熊、博美家长点小黄车锁体验机制。",
+            tips: "白色犬种（比熊、萨摩耶、马尔济斯）视觉反差最强，开头前2秒直接给狗狗正面高颜值特写。",
+            safe: "严禁承诺“根治泪痕/消除泪腺炎”，统一表述为“清淡低盐鸭肉梨饮食管理，减少饮食油腻引起的眼周分泌物”。"
+          }
+        },
+        {
+          title: "金毛一个月炫掉20斤粮！怎么选大袋粮才不伤钱包又顾得上关节？",
+          model: "算账测评", author: "大金毛麦兜一家", play: 465000, stay3s: 0.476, finish: 0.278, gpm: 1640, gmv: 76200, prod: "中大型犬关节呵护鲜肉犬粮 10kg大袋装", high: true,
+          script: {
+            hook: "【0-3秒】金毛自己叼着10kg大粮袋往屋里走，极具反差喜感留人。",
+            proof: "【4-15秒】主人拿计算器算账：单买狗粮+单买软骨素每月花销 vs 内含氨糖软骨素的大袋鲜肉粮每斤仅12.4元。",
+            offer: "【16-24秒】展示内袋分装密封夹与200g试吃包兜底服务。",
+            cta: "【25-30秒】呼吁中大型犬家长趁活动囤10kg装。",
+            tips: "大狗叼快递/叼粮碗开场在抖音宠物区自然流量推荐极高，配合算账字幕清晰直观。",
+            safe: "软骨素仅作日常营养添加描述，不涉及“治疗髋关节发育不良CHD”等兽医临床词汇。"
+          }
+        }
+      ],
+      authors: [
+        { rank: 1, name: "棉花糖比熊妈妈", persona: "小型犬精致洗护喂养", fans: 492000, portrait: "小型犬家长 87%", gmv: 342000, gpm: 1820, comm: "25%", status: "已出片投流中", new: false },
+        { rank: 2, name: "大金毛麦兜一家", persona: "中大型犬家庭搞笑日常", fans: 830000, portrait: "金毛/拉布拉多家属 81%", gmv: 298000, gpm: 1640, comm: "25%", status: "已出片投流中", new: false },
+        { rank: 3, name: "训犬师老陈严选", persona: "工作犬体能与饮食科普", fans: 315000, portrait: "中大型犬男性车主 66%", gmv: 194000, gpm: 1580, comm: "26%", status: "高潜新上榜·待建联", new: true },
+        { rank: 4, name: "柴犬豆包不拆家", persona: "养犬避坑测评", fans: 228000, portrait: "年轻养犬情侣 75%", gmv: 148000, gpm: 1420, comm: "24%", status: "已寄样催片", new: true }
+      ],
+      live: {
+        slots: [
+          { role: "引流憋单款", badge: "b-blue", name: "低温烘干鸭肉绕雪梨干零食 100g", price: "¥9.9", duration: "整点福利闪购", rate: "点击-成交 20.1%", hook: "训狗奖励磨牙小零食9.9包邮破冷启动，快速拉升直播间千次观看成交权重。" },
+          { role: "爆款走量款", badge: "b-red", name: "鸭肉梨清火小型犬烘焙粮 2.5kg×2", price: "¥159", duration: "主力循环 15分钟", rate: "点击-成交 8.8%", hook: "展示完整冻干梨丁与低盐检测页，送200g试吃装+不锈钢狗碗。" },
+          { role: "利润囤货组", badge: "b-good", name: "中大型犬软骨素鲜肉粮 10kg×2袋", price: "¥468", duration: "高客单专场时段", rate: "点击-成交 5.4%", hook: "大狗家庭两个月口粮一步到位，顺丰包邮送货上门免扛楼。" },
+          { role: "连带凑单款", badge: "b-purple", name: "宠物洁齿磨牙棒礼盒 30支", price: "¥29.9", duration: "过品间隙3分钟", rate: "连带加购率 16.2%", hook: "饭后一根清洁牙垢口气，顺手带一盒。" }
+        ],
+        qas: [
+          { q: "10kg大袋装拆开后吃得慢受潮怎么办？", a: "咱们10kg大袋里面贴心做成了2.5kg×4小袋独立真空内包装！吃一袋拆一袋，哪怕南方回南天也不怕整袋受潮变质。" },
+          { q: "挑食只吃肉不吃狗粮的泰迪爱吃吗？", a: "这款采用低温烘焙工艺锁住鲜鸭肉原香，里面还混了真实冻干鸭肉粒和雪梨丁，不用拌罐头狗狗都抢着吃；收到先拆试吃包，不吃正装包退。" }
+        ]
+      }
+    },
+
+    "猫砂清洁": {
+      board: "高频引流消耗盘",
+      insight: "倒水秒结团、暴力摔团不散与氨气检测仪除臭实测三大视觉实验，在抖音短视频前 3 秒留存普遍超过 50%。",
+      stats: { authors: 53, new_top20: 7, videos: 268, avg_gpm: 1560, products: 41, avg_comm: "26%", gmv: 3520000 },
+      products: [
+        { name: "五合一低尘除臭植物豆腐混合猫砂 2.5kg×4包箱装", tag: "视觉实验爆品", points: "豌豆纤维+活性炭 · 3秒结团不粘底 · 7道除尘", price: 69.9, gmv: 1120000, comm: 28, roi: 1.75, videos: 64, short_pct: 0.74, card_pct: 0.14, high: true, img: svgThumb("#1d7a5f","#3eb38f","7道除尘","五合一除臭猫砂","box") },
+        { name: "宠物生物酶分解猫尿除臭喷雾 500ml×2瓶", tag: "高毛利高佣金", points: "生物酶源头分解尿氨 · 无香精不刺激猫鼻 · 舔舐无忧报告", price: 59, gmv: 640000, comm: 35, roi: 1.55, videos: 48, short_pct: 0.79, card_pct: 0.09, high: true, img: svgThumb("#2563eb","#60a5fa","35%高佣","生物酶除臭喷雾","bottle") },
+        { name: "纯木薯无尘瞬吸混合猫砂 2.5kg×4包（鼻炎猫家庭专研）", tag: "高端升级复购", points: "木薯淀粉紧实结团 · 倾倒近零扬尘黑布实拍", price: 99, gmv: 520000, comm: 30, roi: 1.68, videos: 31, short_pct: 0.69, card_pct: 0.15, high: true, img: svgThumb("#4f46e5","#818cf8","木薯无尘","木薯瞬吸猫砂4包","box") },
+        { name: "超大号防外溅半封闭不锈钢猫砂盆（不吸味易冲刷）", tag: "耐用品高客单", points: "304不锈钢底盆不挂屎不留臭 · 缅因肥猫宽敞转身", price: 158, gmv: 390000, comm: 25, roi: 1.85, videos: 23, short_pct: 0.62, card_pct: 0.21, high: true, img: svgThumb("#475569","#64748b","不锈钢盆","大号防臭猫砂盆","device") }
+      ],
+      videos: [
+        {
+          title: "在黑色西装前从1米高倒一整袋猫砂！到底有没有灰，肉眼自己看",
+          model: "极限暴力实测", author: "铲屎官老K实验室", play: 1080000, stay3s: 0.568, finish: 0.334, gpm: 1790, gmv: 193300, prod: "纯木薯无尘瞬吸混合猫砂 2.5kg×4包", high: true,
+          script: {
+            hook: "【0-3秒】博主穿纯黑西装站在强逆光灯前，剪开猫砂袋从头顶高度直接倾倒。首句：“敢穿黑西装逆光倒猫砂的，才是真低尘！”",
+            proof: "【4-15秒】镜头推进黑西装表面干干净净无白灰；紧接烧杯注水3秒铲起猫砂团，从桌面推下不散团、盆底干爽不粘。",
+            offer: "【16-25秒】搬出整箱4包快递：“一箱足足20斤，京东快递送货上楼不放驿站。”",
+            cta: "【26-30秒】点左下角囤一箱，拆第一包觉得灰大直接退。",
+            tips: "黑背景+侧逆光倒猫砂+结团摔桌实验是猫砂类目千川起量最稳的黄金三镜头，前3秒零废话直接开倒。",
+            safe: "避免写“100%绝对零粉尘”（违反广告法绝对化用语），改写为“7道负压除尘工艺，逆光倾倒几乎看不见扬尘”。"
+          }
+        },
+        {
+          title: "拿氨气检测仪怼进三天没洗的猫砂盆，喷两下生物酶数值当场跳水",
+          model: "仪器可视化测评", author: "养猫理科生阿哲", play: 720000, stay3s: 0.532, finish: 0.308, gpm: 1910, gmv: 137500, prod: "宠物生物酶分解猫尿除臭喷雾 500ml×2瓶", high: true,
+          script: {
+            hook: "【0-3秒】手持黄色氨气检测仪靠近猫尿垫，蜂鸣报警器狂响、红字飙升。",
+            proof: "【4-14秒】对着尿垫喷3下生物酶喷雾，一镜到底不剪辑，15秒内检测仪读数降至安全绿灯，同时出镜经口无毒检测页。",
+            offer: "【15-24秒】买1送1发两大瓶共1000ml，沙发乱尿、猫砂盆、狗尿垫全屋通用。",
+            cta: "【25-29秒】租房养宠怕来客人有味道的，左下角拍2瓶装。",
+            tips: "用便携氨气检测仪把“闻不到的气味”变成“看得见的数字跳水”，完播率和GPM比口头夸好闻高出一倍以上。",
+            safe: "区分“除臭抑菌率99%（附第三方检测报告编号）”与医疗消毒器械边界，不宣称杀灭猫瘟病毒。"
+          }
+        }
+      ],
+      authors: [
+        { rank: 1, name: "铲屎官老K实验室", persona: "暴力实测猫砂与清洁用品", fans: 540000, portrait: "多猫刚需家庭 92%", gmv: 510000, gpm: 1790, comm: "28%", status: "已出片投流中", new: false },
+        { rank: 2, name: "养猫理科生阿哲", persona: "仪器数据流宠物用品测评", fans: 385000, portrait: "一二线租房养猫族 85%", gmv: 362000, gpm: 1910, comm: "32%", status: "已出片投流中", new: true },
+        { rank: 3, name: "十只咪的保洁阿姨", persona: "多猫家庭重度清洁日常", fans: 290000, portrait: "多猫家庭 90%", gmv: 245000, gpm: 1620, comm: "28%", status: "高潜新上榜·待建联", new: true }
+      ],
+      live: {
+        slots: [
+          { role: "引流憋单款", badge: "b-blue", name: "加厚抽绳猫砂盆垃圾袋 3卷装", price: "¥6.9", duration: "开播前15分钟破冰", rate: "点击-成交 23.5%", hook: "6.9元包邮送3卷，配合现场装满水提拉不破演示，极速拉满新客首单。" },
+          { role: "爆款走量款", badge: "b-red", name: "五合一低尘除臭混合猫砂 2.5kg×4包", price: "¥69.9", duration: "桌面前置透明玻璃盆全程实验", rate: "点击-成交 11.2%", hook: "主播边讲边往透明玻璃砂盆倒蓝色盐水，3秒铲起完整圆球往桌上丢不碎，包送货上门。" },
+          { role: "利润套组款", badge: "b-good", name: "混合猫砂8包囤货装 + 生物酶除臭喷雾1瓶", price: "¥149", duration: "流量峰值主推", rate: "点击-成交 7.1%", hook: "单猫家庭季度囤货包，解决结团粘底+砂盆返臭双重痛点。" },
+          { role: "连带高毛利", badge: "b-purple", name: "生物酶除臭喷雾 500ml×2瓶", price: "¥59", duration: "每轮过完猫砂顺带3分钟", rate: "连带加购率 19.8%", hook: "高毛利35%空间品，专门拉升整场直播净投产。" }
+        ],
+        qas: [
+          { q: "住6楼没电梯快递给送上楼吗？猫砂太重了！", a: "咱们直播间拍下的箱装猫砂全部发京东或顺丰合作仓，默认送货上门不乱丢丰巢驿站，女生一个人住也能放心囤8包装。" },
+          { q: "这款混合猫砂能直接冲马桶吗？", a: "豌豆植物纤维+玉米淀粉基材遇水快速分散，单次铲1-2个尿团丢进马桶静置10秒即可顺畅冲走；老旧小区细管道建议分次冲。" }
+        ]
+      }
+    },
+
+    "营养保健": {
+      board: "高毛利高佣金盘",
+      insight: "高纯度 rTG 鱼油与乳铁蛋白在换季期爆发力强，达人佣金普遍给到 30%-38%，最需严控宠物医疗功效违规词。",
+      stats: { authors: 49, new_top20: 5, videos: 176, avg_gpm: 2050, products: 34, avg_comm: "33%", gmv: 3180000 },
+      products: [
+        { name: "90%高纯度rTG深海宠物鱼油软胶囊 60粒（独立铝塑泡罩）", tag: "35%高佣金主推", points: "IFOS五星原料背书 · 独立泡罩防氧化腥臭 · 换季毛发营养", price: 128, gmv: 940000, comm: 35, roi: 1.52, videos: 52, short_pct: 0.76, card_pct: 0.12, high: true, img: svgThumb("#d97706","#fbbf24","90%纯度","rTG深海宠物鱼油","bottle") },
+        { name: "猫咪乳铁蛋白牛磺酸营养粉 2g×30条（羊奶粉基底适口）", tag: "高复购应激关怀", points: "每袋含100mg乳铁蛋白 · 换环境接猫换季营养支持", price: 118, gmv: 710000, comm: 35, roi: 1.56, videos: 39, short_pct: 0.72, card_pct: 0.15, high: true, img: svgThumb("#db2777","#f472b6","乳铁蛋白","猫咪乳铁蛋白30条","box") },
+        { name: "车前子膳食纤维温和排毛化毛片 120片（0矿物油）", tag: "毛球季常青品", points: "告别传统矿物油化毛膏 · 鸡肝风味当零食主动吃", price: 68, gmv: 485000, comm: 32, roi: 1.64, videos: 28, short_pct: 0.65, card_pct: 0.19, high: true, img: svgThumb("#16a34a","#4ade80","0矿物油","膳食纤维化毛片","bottle") },
+        { name: "犬猫通用鲨鱼软骨素氨糖关节片 120粒（折耳猫/柯基日常）", tag: "精准品种人群", points: "氨糖+软骨素+绿唇贻贝 · 关节日常营养养护", price: 108, gmv: 392000, comm: 30, roi: 1.70, videos: 21, short_pct: 0.68, card_pct: 0.18, high: true, img: svgThumb("#0284c7","#38bdf8","关节养护","鲨鱼软骨素氨糖","bottle") }
+      ],
+      videos: [
+        {
+          title: "为什么有的宠物鱼油喂了一瓶没感觉？放进冰箱冷冻12小时纯度差异一眼看清",
+          model: "冷冻纯度实验", author: "成分党老周养宠", play: 910000, stay3s: 0.554, finish: 0.362, gpm: 2420, gmv: 220200, prod: "90%高纯度rTG深海宠物鱼油软胶囊 60粒", high: true,
+          script: {
+            hook: "【0-3秒】从冰箱冷冻室拿出两颗鱼油剪开：一颗冻成白色猪油状，一颗依然清澈透亮流淌！",
+            proof: "【4-16秒】科普Omega-3纯度90%以上的rTG鱼油在-18℃不凝固，同时对比瓶装粘连变腥 vs 独立铝塑泡罩颗颗隔绝空气。",
+            offer: "【17-26秒】剪开胶囊挤在猫粮上猫咪直接舔食不抗拒，拍2盒加赠10粒体验板。",
+            cta: "【27-32秒】家里蒲公英掉毛季想做毛发皮肤营养管理的，点左下角先试体验板。",
+            tips: "“冰箱冷冻12小时测鱼油纯度”兼具强好奇心视觉钩子与硬核信任感，是宠物鱼油类目GPM破2000的王牌开头。",
+            safe: "重点风控：严禁出现“治疗猫藓、治愈皮肤病、根治秃毛”字样！一律使用“毛发顺滑光泽、皮肤屏障日常营养补充”。"
+          }
+        },
+        {
+          title: "接新猫回家、去洗护打疫苗前后，老手都会在包里备几条这个小粉包",
+          model: "场景痛点种草", author: "猫舍主理人温蒂", play: 480000, stay3s: 0.482, finish: 0.310, gpm: 1890, gmv: 90700, prod: "猫咪乳铁蛋白牛磺酸营养粉 2g×30条", high: true,
+          script: {
+            hook: "【0-3秒】航空箱里小猫紧张哈气、鼻子干干的真实接猫场景切入。",
+            proof: "【4-15秒】撕开2g独立铝箔条拌入湿粮，展示每条100mg乳铁蛋白含量标示与浓香羊奶基底。",
+            offer: "【16-24秒】30条独立防潮包装精准控量，告别大罐装开封结块。",
+            cta: "【25-30秒】换季温差大或多猫家庭日常备一盒在左下角。",
+            tips: "绑定“接猫到家、搬家、寄养、换季降温”四大高转化购买场景，人群精准度极高。",
+            safe: "严禁写“治疗猫鼻支、口炎特效药”，合规表述为“换季与换环境期的日常免疫营养补给”。"
+          }
+        }
+      ],
+      authors: [
+        { rank: 1, name: "成分党老周养宠", persona: "硬核实验测宠物营养品", fans: 620000, portrait: "高线城市精致养宠 89%", gmv: 540000, gpm: 2420, comm: "35%", status: "已出片投流中", new: false },
+        { rank: 2, name: "猫舍主理人温蒂", persona: "繁育级科学养护干货", fans: 340000, portrait: "品种猫家长 86%", gmv: 285000, gpm: 1890, comm: "35%", status: "已出片投流中", new: false },
+        { rank: 3, name: "柯基大屁股汤圆", persona: "矮脚犬脊椎关节日常", fans: 275000, portrait: "柯基/法斗家长 83%", gmv: 192000, gpm: 1750, comm: "32%", status: "高潜新上榜·待建联", new: true }
+      ],
+      live: {
+        slots: [
+          { role: "引流憋单款", badge: "b-blue", name: "90%高纯度鱼油 10粒独立体验板", price: "¥14.9", duration: "新客破冰循环", rate: "点击-成交 19.2%", hook: "14.9元带回家先剪开喂10天看主子爱不爱吃、放冷冻室自己验纯度。" },
+          { role: "爆款走量款", badge: "b-red", name: "90%高纯度rTG鱼油 60粒正装×2盒", price: "¥218", duration: "冰块冷冻实验桌面常驻主讲", rate: "点击-成交 8.9%", hook: "毛发换季周期装（够吃4个月），送10粒体验板试吃包退，毛利高达72%支撑千川放量。" },
+          { role: "利润套组款", badge: "b-good", name: "鱼油60粒 + 乳铁蛋白30条换季黄金组", price: "¥228", duration: "中场高客单组合主推", rate: "点击-成交 6.8%", hook: "内护营养+外养毛发一套配齐，立省18元再赠喂药器与辅食勺。" },
+          { role: "连带凑单款", badge: "b-purple", name: "0矿物油膳食纤维化毛片 120片", price: "¥59", duration: "副播穿插讲解", rate: "连带加购率 17.4%", hook: "当小零食喂就把肚子里的浮毛顺出来，不弄脏猫咪下巴毛。" }
+        ],
+        qas: [
+          { q: "猫咪闻到鱼腥味扭头就走怎么办？", a: "传统大瓶鱼油开盖氧化后才会有刺鼻腥臭味。咱们采用医药级单粒铝塑泡罩，吃一粒挤一粒，带淡淡天然鱼香；收到先剪体验板拌猫条，不吃正装全额退。" },
+          { q: "绝育后的公猫吃鱼油会发胖吗？", a: "一颗浓缩软胶囊热量不到4千卡，而且90%以上都是高纯Omega-3不饱和脂肪酸，没有多余杂油负担，绝育控重期猫咪每天1粒放心喂。" }
+        ]
+      }
+    },
+
+    "智能用品": {
+      board: "高客单品牌盘",
+      insight: "敞开式防卡猫结构与可水洗集便仓成为智能猫砂盆高转化核心卖点，出差/加班监控视频场景最易撬动高客单成交。",
+      stats: { authors: 37, new_top20: 4, videos: 112, avg_gpm: 2340, products: 22, avg_comm: "18%", gmv: 4650000 },
+      products: [
+        { name: "敞开式防卡猫全自动智能猫砂盆 Pro（红外+四重重力传感）", tag: "高客单镇店款", points: "顶部全敞开零幽闭零夹伤结构 · 30天居家免费试用", price: 1299, gmv: 2150000, comm: 18, roi: 2.25, videos: 38, short_pct: 0.61, card_pct: 0.17, high: true, img: svgThumb("#0f172a","#334155","敞开防夹","全自动智能猫砂盆","device") },
+        { name: "双仓分格可视视频智能定时喂食器 5L（1080P夜视对讲）", tag: "出差刚需爆品", points: "冻干+主粮双仓独立配比出粮 · 手机远程看猫吃饭", price: 369, gmv: 1180000, comm: 22, roi: 1.95, videos: 34, short_pct: 0.66, card_pct: 0.16, high: true, img: svgThumb("#1e3a8a","#3b82f6","可视双仓","视频智能喂食器5L","device") },
+        { name: "水电分离无线感应陶瓷宠物饮水机 2.5L（零死角好刷洗）", tag: "中客单易起量", points: "猫咪靠近自动涌泉诱导多喝水 · 磁吸无线水泵防咬线", price: 169, gmv: 740000, comm: 25, roi: 1.80, videos: 26, short_pct: 0.70, card_pct: 0.15, high: true, img: svgThumb("#0f766e","#14b8a6","水电分离","无线感应陶瓷饮水机","device") },
+        { name: "家用低噪边梳边吸宠物剃毛理毛一体机（48dB轻音吸毛）", tag: "换毛季高爆发", points: "梳下的浮毛直接吸进尘杯不满屋飞 · 5款理容刷头", price: 299, gmv: 580000, comm: 25, roi: 1.76, videos: 19, short_pct: 0.75, card_pct: 0.11, high: true, img: svgThumb("#6d28d9","#8b5cf6","边梳边吸","轻音吸毛理容机","device") }
+      ],
+      videos: [
+        {
+          title: "为什么我把家里封闭滚筒砂盆换成了敞开式？放一根香蕉进去测防夹瞬间懂了",
+          model: "安全防夹实测", author: "数码铲屎官大鹏", play: 760000, stay3s: 0.548, finish: 0.351, gpm: 2680, gmv: 203600, prod: "敞开式防卡猫全自动智能猫砂盆 Pro", high: true,
+          script: {
+            hook: "【0-3秒】往运转中的猫砂盆边缘伸入一根剥皮香蕉/毛绒猫爪模型，机器毫秒级急停回退！",
+            proof: "【4-16秒】对比传统黑洞滚筒入口 vs 敞开式大视野大空间（16斤大橘轻松转身不蹭壁），展示一键拆下球仓冲水30秒洗净。",
+            offer: "【17-26秒】支持30天家里真猫实测试用+12期免息+2年只换不修质保。",
+            cta: "【27-32秒】经常加班或节假日要回老家出差的，左下角锁30天免费试机名额。",
+            tips: "智能猫砂盆最大的下单阻碍是“担心安全卡猫”和“怕自家胆小猫不用”，安全急停实验+30天不习惯包退是破高客单的核心组合。",
+            safe: "对比结构设计时用自家旧测试模具演示，不出现友商品牌Logo以防侵权投诉。"
+          }
+        },
+        {
+          title: "梳完毛不再满天飞毛絮！这台边梳边吸的小机器拯救了我的鼻炎",
+          model: "前后解压实拍", author: "金毛和布偶双宠记", play: 640000, stay3s: 0.562, finish: 0.320, gpm: 2150, gmv: 137600, prod: "家用低噪边梳边吸宠物剃毛理毛一体机", high: true,
+          script: {
+            hook: "【0-3秒】极度解压镜头：针梳按一下开关，满满一梳子厚浮毛“嗖”一声瞬间被吸进透明尘桶！",
+            proof: "【4-15秒】分贝仪贴近显示48dB轻音，猫咪趴在腿上眯眼呼噜不炸毛逃跑，换吸嘴顺手吸净猫爬架缝隙。",
+            offer: "【16-24秒】去宠物店洗护开结两次的钱就能买一台在家随时吸，送全套5个刷头。",
+            cta: "【25-30秒】换毛季家里沙发衣服全是毛的，点左下角带走运费险试用。",
+            tips: "前2秒必须放“一团厚猫毛瞬间吸进透明桶”的特写镜头，属于抖音天然高完播解压画面。",
+            safe: "合规通过：分贝数据注明“1档轻音模式距机身30cm实测”。"
+          }
+        }
+      ],
+      authors: [
+        { rank: 1, name: "数码铲屎官大鹏", persona: "智能养宠家电拆机横评", fans: 710000, portrait: "一二线独居白领养猫 88%", gmv: 680000, gpm: 2680, comm: "18%", status: "已出片投流中", new: false },
+        { rank: 2, name: "金毛和布偶双宠记", persona: "猫狗双全居家清洁好物", fans: 520000, portrait: "多宠家庭高消费力 84%", gmv: 410000, gpm: 2150, comm: "24%", status: "已出片投流中", new: false },
+        { rank: 3, name: "建筑师阿林与猫", persona: "高颜值人宠家居改造", fans: 260000, portrait: "新装修养宠人群 79%", gmv: 235000, gpm: 2290, comm: "20%", status: "高潜新上榜·待建联", new: true }
+      ],
+      live: {
+        slots: [
+          { role: "引流留人款", badge: "b-blue", name: "智能猫砂盆专用加厚抽绳集便袋 3卷", price: "¥9.9", duration: "整点福利拉停留", rate: "点击-成交 21.0%", hook: "老客耗材复购+新客低门槛停留，顺带引出机器集便仓免手铲演示。" },
+          { role: "中客单走量", badge: "b-purple", name: "无线感应陶瓷饮水机 2.5L / 视频喂食器", price: "¥169-369", duration: "副推高频循环", rate: "点击-成交 6.4%", hook: "现场拔掉电源线展示真水电分离磁吸泵，打消猫咪咬电线顾虑。" },
+          { role: "镇店高客单", badge: "b-red", name: "敞开式防卡猫全自动智能猫砂盆 Pro", price: "¥1299", duration: "真机摆台+实时灵敏度测试 20分钟", rate: "点击-成交 3.2%", hook: "主播手触红外线0.1秒停机演示+12期免息（每天不到3.6元）+30天猫咪不用包退上门取件。" },
+          { role: "全屋套购组", badge: "b-good", name: "智能猫砂盆Pro + 双仓视频喂食器出差无忧套", price: "¥1568", duration: "节假日出差专题承接", rate: "点击-成交 2.4%", hook: "小长假7天不在家手机远程看猫吃饭铲屎，组合直降100元送全年耗材礼包。" }
+        ],
+        qas: [
+          { q: "我家猫胆子特别小，买回去不敢进去上厕所能退吗？", a: "完全放心！咱们直播间拍下专享30天居家真猫免费试机权，附赠旧砂引味过渡指南；30天内猫咪实在不习惯，联系客服顺丰免费上门取件退全款。" },
+          { q: "机器清洗麻烦吗？底座能不能冲水？", a: "球仓采用快拆卡扣，1秒提起来直接拿花洒全身冲水无死角；电子底座完全独立在下方不沾污渍，湿巾一擦就干净。" }
+        ]
+      }
+    }
+  }
+};
+
+/* 宠物行业抖音广告法与医疗红线违规词词库 */
+const RISK_RULES = [
+  { word: "治疗", level: "医疗功效红线", fix: "普通宠粮/营养品严禁宣称医疗行为，改为“日常营养呵护 / 饮食调理管理”" },
+  { word: "治愈", level: "医疗功效红线", fix: "删除确定性医疗结果，改为“帮助改善日常状态”" },
+  { word: "根治", level: "医疗与绝对化红线", fix: "严禁承诺根治（如根治泪痕/软便），改为“减少眼周饮食油腻分泌 / 帮助便便成型”" },
+  { word: "猫藓", level: "宠物疾病词高危", fix: "非兽药准字商品提及猫藓极易被判无证兽药推广，改为“换季皮肤屏障与毛发营养补充”" },
+  { word: "消炎", level: "医疗功效红线", fix: "删除西医临床药效词，改为“温和舒缓 / 洁净护理”" },
+  { word: "杀菌", level: "消字号/资质核验词", fix: "无第三方抑菌检测报告编号时勿直接喊杀菌，改为“源头分解异味分子”或标注报告编号与具体菌种抑菌率" },
+  { word: "100%", level: "广告法绝对化词", fix: "除成分标示外严禁承诺100%有效/100%不掉毛/100%无尘，改为实测具体数值并标检测出处" },
+  { word: "全网第一", level: "广告法极限词", fix: "立即删除最高级排名词，可引用带日期的“抖音星图某周某细分榜TOP N”真实截图" },
+  { word: "最顶尖", level: "广告法极限词", fix: "删除最高级形容词，直接写具体工艺参数（如90℃低温慢焙、90%动物性原料）" },
+  { word: "无副作用", level: "虚假安全断言", fix: "删除绝对化安全性承诺，改为“0矿物油、0人工诱食剂添加（以配料表为准）”" },
+  { word: "私信加微", level: "站外违规导流", fix: "严禁在短视频口播、字幕、直播公屏引导私下加微信交易，统一引导点击左下角小黄车或店铺会员" }
+];
+
+const SAMPLES = [
+  "这款90%深海宠物鱼油能治疗猫藓、消炎止痒，吃半个月100%不掉毛，全网第一好用！",
+  "幼猫换粮拉稀软便用它就能根治肠胃问题，纯天然配方绝对无副作用，需要批发私信加微。",
+  "90%鲜鸡肉低温烘焙猫粮，SGS实测胃蛋白酶消化率94.2%，随箱附赠50g试吃包，不爱吃正装包退。"
+];
+
+const S = { view: 'overview', cat: '猫主粮', q: '', sort: null, desc: true, opt: false, bdFilter: 'all' };
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = n => n == null ? '-' : (n >= 1e8 ? (n/1e8).toFixed(2)+'亿' : n >= 1e4 ? (n/1e4).toFixed(1)+'万' : (+n).toLocaleString());
+const pct = v => v == null ? '-' : (v*100).toFixed(1)+'%';
+
+const I = {
+  home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
+  products:'<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>',
+  videos:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>',
+  authors:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.5-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7"/><path d="M18 14.5c2 .6 3.2 2.5 3.5 5.5"/>',
+  live:'<path d="M12 14a3 3 0 003-3V6a3 3 0 00-6 0v5a3 3 0 003 3z"/><path d="M19 11a7 7 0 01-14 0"/><path d="M12 18v3M8 21h8"/>',
+  spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
+  trend:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+  shield:'<path d="M12 3l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-3z"/><path d="M9 12l2 2 4-4"/>',
+  arrow:'<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>'
+};
+const ic = k => `<svg class="i" viewBox="0 0 24 24">${I[k]}</svg>`;
+
+const VIEWS = {
+  overview: ['总览', 'home'],
+  products: ['选品与货盘', 'products'],
+  videos: ['爆款视频与拆解', 'videos'],
+  authors: ['达人寄样库', 'authors'],
+  live: ['店播与合规', 'live']
+};
+
+function renderTop(){
+  $('nav').innerHTML = Object.entries(VIEWS).map(([k,[t,icon]]) =>
+    `<button data-v="${k}" class="${S.view===k?'on':''}">${ic(icon)}${t}</button>`
+  ).join('');
+}
+
+function renderHero(){
+  if (S.view !== 'overview'){ $('hero').innerHTML = ''; return; }
+  const cards = [
+    DATA.cats["猫主粮"].products[0],
+    DATA.cats["猫砂清洁"].products[0],
+    DATA.cats["营养保健"].products[0]
+  ];
+  $('hero').innerHTML = `<div class="hero">
+    <div>
+      <span class="chip">${ic('spark')}宠物行业 · 抖音电商与内容电商代运营工作台</span>
+      <h1>5 大宠物赛道 · 选品内容达人店播<em>一个工作台统筹操盘</em></h1>
+      <div class="cta-row">
+        <button class="cta" data-v="videos">拆解本周高 GPM 带货脚本 ${ic('arrow')}</button>
+        <button class="cta2" data-v="products">测算货盘佣金与保本 ROI</button>
+        <button class="cta2" data-v="live">${ic('shield')}店播排品与违禁词预检</button>
+      </div>
+      <div class="hint">细分赛道爆品监控 → 高转化短视频四段脚本拆解 → 萌宠达人寄样追踪 → 店播四层组货与宠物医疗红线审校</div>
+      <div class="feats">
+        <span>${ic('trend')}精选联盟佣金与保本 ROI</span>
+        <span>${ic('videos')}黄金 3 秒留存与 GPM 拆解</span>
+        <span>${ic('authors')}粉丝养宠画像与寄样台账</span>
+        <span>${ic('shield')}宠物医疗与广告法实时拦截</span>
+      </div>
+    </div>
+    <div class="stack">
+      ${cards.map((p,idx) => `<div class="pc" data-c="${idx===0?'猫主粮':idx===1?'猫砂清洁':'营养保健'}" data-v="products">
+        <img src="${p.img}" alt="${esc(p.name)}">
+        <b>${esc(p.name)}</b>
+        <small><span>¥${p.price} · 佣${p.comm}%</span><i>7天 ¥${fmt(p.gmv)}</i></small>
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function renderCats(){
+  $('cats').innerHTML = Object.entries(DATA.cats).map(([k,c]) =>
+    `<button class="cat ${k===S.cat?'on':''}" data-c="${esc(k)}">${esc(k)}<small>${esc(c.board)}</small></button>`
+  ).join('');
+  const st = DATA.cats[S.cat].stats;
+  const items = [
+    ['动销带货达人', st.authors + ' 人', ''],
+    ['前 20 新起量达人', st.new_top20 + ' / 20', 'hot'],
+    ['近 7 天带货视频', st.videos + ' 条', ''],
+    ['赛道均值 GPM', '¥' + st.avg_gpm.toLocaleString(), 'good'],
+    ['在架主推商品', st.products + ' 款', ''],
+    ['精选联盟均佣金', st.avg_comm, ''],
+    ['近 7 天样本成交', '¥' + fmt(st.gmv), 'hot']
+  ];
+  $('stats').innerHTML = items.map(([label,val,cls]) =>
+    `<div class="st ${cls}"><b>${val}</b><span>${label}</span></div>`
+  ).join('');
+}
+
+function renderOverview(){
+  const cards = Object.entries(DATA.cats).map(([k,c]) => {
+    const p = c.products[0];
+    return `<div class="panel look ${k===S.cat?'active':''}" data-c="${esc(k)}">
+      <div class="hd"><div class="ic">${ic('trend')}</div><h3>${esc(k)}</h3><span class="tag">${esc(c.board)}</span></div>
+      <p>7天成交 <b>¥${fmt(c.stats.gmv)}</b> · 均 GPM <b>¥${c.stats.avg_gpm}</b></p>
+      <p>${esc(c.insight)}</p>
+      <div class="best">
+        <img src="${p.img}" alt="">
+        <div><b>${esc(p.name)}</b><span class="mute">¥${p.price} · 佣金${p.comm}% · 保本ROI ${p.roi}</span></div>
+      </div>
+    </div>`;
+  }).join('');
+
+  return `<div class="sec">${ic('spark')}<h2>五大宠物赛道周度操盘看点</h2><span class="sp"></span><span class="mute">点击任意赛道卡片切换下方货盘与爆款脚本</span></div>
+    <div class="grid5">${cards}</div>
+    <div class="sec">${ic('videos')}<h2>${esc(S.cat)} · 本周高 GPM 起量带货短视频（点击可拆解脚本）</h2><span class="sp"></span><span class="more" data-v="videos">查看全部视频与脚本 →</span></div>
+    ${renderTable('videos', 4)}
+    <div class="sec">${ic('products')}<h2>${esc(S.cat)} · 代运营主推货盘与投产测算</h2><span class="sp"></span><span class="more" data-v="products">查看全部货盘 →</span></div>
+    ${renderTable('products', 5)}`;
+}
+
+function getCols(type){
+  if (type === 'products') return [
+    ['商品与组货策略', null],
+    ['抖音售价', x => x.price],
+    ['近 7 天成交额', x => x.gmv],
+    ['达人佣金率', x => x.comm],
+    ['保本 ROI', x => x.roi],
+    ['关联视频数', x => x.videos],
+    ['短视频成交占比', x => x.short_pct],
+    ['商品卡占比', x => x.card_pct]
+  ];
+  if (type === 'videos') return [
+    ['带货视频标题与内容模型', null],
+    ['达人账号', null],
+    ['播放量', x => x.play],
+    ['黄金 3 秒留存', x => x.stay3s],
+    ['完播率', x => x.finish],
+    ['千次播放成交 GPM', x => x.gpm],
+    ['预估成交额', x => x.gmv],
+    ['脚本与合规拆解', null]
+  ];
+  return [
+    ['名次', x => x.rank],
+    ['达人账号与人设', null],
+    ['粉丝量', x => x.fans],
+    ['粉丝养宠画像', null],
+    ['近 7 天带货额', x => x.gmv],
+    ['带货 GPM', x => x.gpm],
+    ['佣金要求', null],
+    ['BD 寄样跟进状态', null]
+  ];
+}
+
+function getRows(type){
+  const c = DATA.cats[S.cat];
+  let list = [...(c[type] || [])];
+  const q = S.q.trim().toLowerCase();
+  if (q) list = list.filter(x => JSON.stringify(x).toLowerCase().includes(q));
+  if (S.opt && type === 'products') list = list.filter(x => x.comm >= 25 && x.roi <= 2.0);
+  if (S.opt && type === 'videos') list = list.filter(x => x.gpm >= 1600);
+  if (S.opt && type === 'authors') list = list.filter(x => x.new);
+  if (type === 'authors' && S.bdFilter !== 'all') list = list.filter(x => x.status === S.bdFilter);
+  if (S.sort != null && S.view === type){
+    const fn = getCols(type)[S.sort]?.[1];
+    if (fn) list.sort((a,b) => ((fn(b) ?? 0) - (fn(a) ?? 0)) * (S.desc ? 1 : -1));
+  }
+  return list;
+}
+
+function renderCell(type, colIdx, x, rowIdx){
+  if (type === 'products'){
+    return [
+      `<div style="display:flex;gap:11px;align-items:center"><img class="pimg" src="${x.img}" alt=""><div><div class="pname">${esc(x.name)}</div><div class="mute" style="margin-top:3px"><span class="badge b-red">${esc(x.tag)}</span> · ${esc(x.points)}</div></div></div>`,
+      `<b>¥${x.price}</b>`,
+      `<b>¥${fmt(x.gmv)}</b>`,
+      `<span class="badge ${x.comm>=28?'b-good':'b-blue'}">${x.comm}%</span>`,
+      `<span style="font-weight:700;color:var(--good)">${x.roi.toFixed(2)}</span>`,
+      `${x.videos} 条`,
+      pct(x.short_pct),
+      pct(x.card_pct)
+    ][colIdx];
+  }
+  if (type === 'videos'){
+    const origIdx = DATA.cats[S.cat].videos.indexOf(x);
+    return [
+      `<div style="max-width:350px"><span class="badge b-purple" style="margin-right:6px">${esc(x.model)}</span><b>${esc(x.title)}</b><div class="mute" style="margin-top:3px">挂车：${esc(x.prod)}</div></div>`,
+      `<span style="font-weight:600">@${esc(x.author)}</span>`,
+      fmt(x.play),
+      `<span style="font-weight:700;color:${x.stay3s>=0.5?'var(--good)':'inherit'}">${pct(x.stay3s)}</span>`,
+      pct(x.finish),
+      `<b style="color:var(--red)">¥${x.gpm.toLocaleString()}</b>`,
+      `<b>¥${fmt(x.gmv)}</b>`,
+      `<button class="act-btn" data-script="${origIdx}">${ic('spark')}AI 拆脚本</button>`
+    ][colIdx];
+  }
+  const stCls = x.status.includes('投流') ? 'b-good' : x.status.includes('待建联') ? 'b-red' : x.status.includes('催片') ? 'b-warn' : 'b-blue';
+  return [
+    `<b>#${x.rank}</b>`,
+    `<div><b>${esc(x.name)}</b>${x.new?' <span class="badge b-red">本周新上榜</span>':''}<div class="mute">${esc(x.persona)}</div></div>`,
+    fmt(x.fans),
+    `<span style="font-size:12.5px">${esc(x.portrait)}</span>`,
+    `<b>¥${fmt(x.gmv)}</b>`,
+    `<b style="color:var(--good)">¥${x.gpm.toLocaleString()}</b>`,
+    esc(x.comm),
+    `<span class="badge ${stCls}">${esc(x.status)}</span>`
+  ][colIdx];
+}
+
+function renderTable(type, limit){
+  const cols = getCols(type);
+  let rows = getRows(type);
+  const total = rows.length;
+  if (limit) rows = rows.slice(0, limit);
+  const optLabels = {
+    products: '只看佣金 ≥ 25% 且保本 ROI ≤ 2.0 的易放量品',
+    videos: '只看 GPM ≥ ¥1,600 的高转化带货视频',
+    authors: '只看本周新上榜高潜达人'
+  };
+  const bdSel = type === 'authors' && !limit ? `<select id="bdFilter">
+    <option value="all" ${S.bdFilter==='all'?'selected':''}>全部寄样进度</option>
+    <option value="高潜新上榜·待建联" ${S.bdFilter==='高潜新上榜·待建联'?'selected':''}>高潜新上榜·待建联</option>
+    <option value="已寄样催片" ${S.bdFilter==='已寄样催片'?'selected':''}>已寄样催片</option>
+    <option value="已出片投流中" ${S.bdFilter==='已出片投流中'?'selected':''}>已出片投流中</option>
+    <option value="店播混播已排期" ${S.bdFilter==='店播混播已排期'?'selected':''}>店播混播已排期</option>
+  </select>` : '';
+
+  const toolbar = limit ? '' : `<div class="tools">
+    <h3>${esc(S.cat)} · ${VIEWS[type][0]}</h3>
+    <label><input type="checkbox" id="optChk" ${S.opt?'checked':''}> ${optLabels[type]}</label>
+    ${bdSel}
+    <span class="sp"></span>
+    <span class="cnt">共 ${total} 条记录 · 点击数字列标题可排序</span>
+  </div>`;
+
+  return `<div class="panel">${toolbar}<div class="tw"><table>
+    <thead><tr>${cols.map(([h,fn],i) =>
+      `<th ${fn && !limit ? `data-s="${i}"` : ''} class="${fn && i ? 'n' : ''}" style="${fn && i ? 'text-align:right' : ''}">${h}${S.sort===i && S.view===type ? (S.desc?' ↓':' ↑') : ''}</th>`
+    ).join('')}</tr></thead>
+    <tbody>${rows.length ? rows.map((r,ri) =>
+      `<tr class="${r.new?'new':''}">${cols.map(([_,fn],ci) =>
+        `<td class="${fn && ci ? 'n' : ''}">${renderCell(type,ci,r,ri)}</td>`
+      ).join('')}</tr>`
+    ).join('') : `<tr><td colspan="${cols.length}" class="empty">当前筛选条件下暂无匹配记录</td></tr>`}</tbody>
+  </table></div></div>`;
+}
+
+function renderLive(){
+  const lv = DATA.cats[S.cat].live;
+  return `<div class="sec">${ic('live')}<h2>${esc(S.cat)} · 品牌店播四层组货排品沙盘</h2><span class="sp"></span><span class="mute">按引流憋单、主推走量、利润套组、连带凑单四层配置千川承接</span></div>
+  <div class="panel">
+    <div class="slot-grid">
+      ${lv.slots.map(s => `<div class="slot-card">
+        <div class="st-top"><span class="badge ${s.badge}">${esc(s.role)}</span><span class="mute">${esc(s.duration)}</span></div>
+        <h4>${esc(s.name)}</h4>
+        <div class="price-row"><b>${esc(s.price)}</b><span class="badge b-good">${esc(s.rate)}</span></div>
+        <div class="kv"><strong>主播促单钩子：</strong>${esc(s.hook)}</div>
+      </div>`).join('')}
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-top:18px">
+    <div class="panel">
+      <div class="tools"><h3>直播间高频养宠疑虑 · 标准高转化应答卡</h3></div>
+      <div class="qa-list">
+        ${lv.qas.map(item => `<div class="qa-item">
+          <div class="q"><span class="badge b-blue">高频弹幕</span> ${esc(item.q)}</div>
+          <div class="a">${esc(item.a)}</div>
+        </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="tools"><h3>${ic('shield')} 宠物类目抖音违禁词与医疗红线实时自检</h3></div>
+      <div class="comp-box">
+        <div class="sample-row">
+          <span class="mute">点选测试文本：</span>
+          <button class="s-chip" onclick="loadSample(0)">鱼油踩雷脚本示例</button>
+          <button class="s-chip" onclick="loadSample(1)">猫粮医疗+导流踩雷示例</button>
+          <button class="s-chip" onclick="loadSample(2)">合规高转化脚本示例</button>
+        </div>
+        <textarea id="compInput" placeholder="粘贴短视频口播稿、画面花字或主播话术，实时检测宠物医疗越界词、广告法极限词与站外导流风险...">${esc(SAMPLES[0])}</textarea>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="mute">内置抖音宠物食品/用品类目 11 类高频审核拦截规则</span>
+          <button class="b1" onclick="runCompliance()">立即扫描合规风险</button>
+        </div>
+        <div id="compOut"></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function runCompliance(){
+  const txt = ($('compInput')?.value || '').trim();
+  const out = $('compOut');
+  if (!out) return;
+  if (!txt){ out.innerHTML = ''; return; }
+  const hits = RISK_RULES.filter(r => txt.includes(r.word));
+  if (!hits.length){
+    out.innerHTML = `<div class="comp-res" style="background:var(--good-soft);color:var(--good)">
+      <b>✓ 预检通过：未命中宠物医疗越界词、广告法极限词与违规导流词</b>
+      <div style="color:var(--ink);font-size:12.5px;margin-top:4px">提醒：若画面引用实验室检测数值（如消化率、粗蛋白、抑菌率），需在画面角落同步打出对应同批次检测报告编号备查。</div>
+    </div>`;
+    return;
+  }
+  out.innerHTML = `<div class="comp-res" style="background:var(--red-soft)">
+    <b style="color:var(--red)">⚠ 检出 ${hits.length} 处抖音审核高危表达，建议发片/开播前修改：</b>
+    ${hits.map(h => `<div class="hit-item">
+      <div><span class="badge b-red">${esc(h.level)}</span> 命中词：<b>「${esc(h.word)}」</b></div>
+      <div style="color:var(--ink)">整改方向：${esc(h.fix)}</div>
+    </div>`).join('')}
+  </div>`;
+}
+window.loadSample = idx => { $('compInput').value = SAMPLES[idx]; runCompliance(); };
+window.runCompliance = runCompliance;
+
+function openScript(idx){
+  const v = DATA.cats[S.cat].videos[idx];
+  if (!v || !v.script) return;
+  const sc = v.script;
+  const copyPlain = `【参考爆款】${v.title}\n【赛道模型】${S.cat} · ${v.model}（3秒留存 ${pct(v.stay3s)} / GPM ¥${v.gpm}）\n1. ${sc.hook}\n2. ${sc.proof}\n3. ${sc.offer}\n4. ${sc.cta}\n【翻拍要点】${sc.tips}\n【合规红线】${sc.safe}`;
+  $('scriptDlg').innerHTML = `
+    <div class="dlg-hd">
+      <div>
+        <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px">
+          <span class="badge b-purple">${esc(v.model)}</span>
+          <span class="badge b-good">3 秒留存 ${pct(v.stay3s)}</span>
+          <span class="badge b-red">GPM ¥${v.gpm.toLocaleString()}</span>
+          <span class="mute">达人：@${esc(v.author)}</span>
+        </div>
+        <h2>${esc(v.title)}</h2>
+        <div class="mute" style="margin-top:4px">挂载商品：${esc(v.prod)} · 近 7 天预估成交 ¥${fmt(v.gmv)}</div>
+      </div>
+      <button class="close-x" onclick="closeMasks()">×</button>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-step"><div class="tm"><span>阶段一 · 黄金留人钩子</span><span>00 - 03 秒</span></div><p>${esc(sc.hook)}</p></div>
+      <div class="tl-step"><div class="tm"><span>阶段二 · 养宠痛点与实验证明</span><span>04 - 15 秒</span></div><p>${esc(sc.proof)}</p></div>
+      <div class="tl-step"><div class="tm"><span>阶段三 · 利益机制与售后兜底</span><span>16 - 26 秒</span></div><p>${esc(sc.offer)}</p></div>
+      <div class="tl-step"><div class="tm"><span>阶段四 · 小黄车组件促单</span><span>27 - 33 秒</span></div><p>${esc(sc.cta)}</p></div>
+    </div>
+
+    <div class="dlg-cols">
+      <div class="dbox" style="background:var(--blue-soft)">
+        <b style="color:var(--blue)">代运营编导翻拍执行要点</b>
+        <div style="margin-top:5px">${esc(sc.tips)}</div>
+      </div>
+      <div class="dbox" style="background:var(--good-soft)">
+        <b style="color:var(--good)">抖音宠物类目合规预检记录</b>
+        <div style="margin-top:5px">${esc(sc.safe)}</div>
+      </div>
+    </div>
+
+    <div class="btns">
+      <button class="b2" onclick="closeMasks()">关闭</button>
+      <button class="b1" id="btnCopyScript">复制四段分镜翻拍单</button>
+    </div>`;
+  $('btnCopyScript').onclick = () => copyText(copyPlain, '四段分镜翻拍单已复制，可直接发给编导与达人');
+  $('scriptMask').classList.add('on');
+}
+
+function closeMasks(){
+  $('scriptMask').classList.remove('on');
+  $('flowMask').classList.remove('on');
+}
+window.closeMasks = closeMasks;
+
+function toast(msg){
+  const el = $('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => el.style.display = 'none', 2800);
+}
+
+async function copyText(txt, msg){
+  try { await navigator.clipboard.writeText(txt); toast(msg); }
+  catch(_) { toast('已生成内容，请手动选中复制'); }
+}
+window.copyText = copyText;
+
+function render(){
+  renderTop();
+  renderHero();
+  renderCats();
+  if (S.view === 'overview') $('view').innerHTML = renderOverview();
+  else if (S.view === 'live'){ $('view').innerHTML = renderLive(); runCompliance(); }
+  else $('view').innerHTML = renderTable(S.view);
+
+  $('foot').innerHTML = `宠物电商工作台 · 面向宠物行业抖音电商与抖音内容电商代运营服务商（DP）的多赛道操盘工作台<br>`
+    + `业务覆盖：猫主粮 / 犬主粮 / 猫砂清洁 / 营养保健 / 智能用品五大宠物二级类目 · 串联选品保本 ROI 测算、高 GPM 爆款短视频脚本拆解、萌宠达人寄样跟进与品牌店播合规风控。<br>`
+    + `注：当前页面内置宠物行业周度演示沙盘样本，可通过顶栏「数据与自动化」导入店铺实盘 JSON 数据。`;
+}
+
+document.addEventListener('click', e => {
+  const scBtn = e.target.closest('[data-script]');
+  if (scBtn){ openScript(+scBtn.dataset.script); return; }
+  const t = e.target.closest('[data-v],[data-c],[data-s]');
+  if (!t) return;
+  if (t.dataset.c){ S.cat = t.dataset.c; S.sort = null; }
+  if (t.dataset.v){ S.view = t.dataset.v; S.sort = null; S.opt = false; window.scrollTo({top:0,behavior:'smooth'}); }
+  if (t.dataset.s !== undefined){ const i = +t.dataset.s; S.desc = S.sort === i ? !S.desc : true; S.sort = i; }
+  render();
+});
+
+document.addEventListener('change', e => {
+  if (e.target.id === 'optChk'){ S.opt = e.target.checked; render(); }
+  if (e.target.id === 'bdFilter'){ S.bdFilter = e.target.value; render(); }
+  if (e.target.id === 'shopSel'){
+    const map = { catfood: '猫主粮', clean: '猫砂清洁', health: '营养保健', smart: '智能用品' };
+    if (map[e.target.value]){ S.cat = map[e.target.value]; render(); }
+    toast('已切换至：' + e.target.options[e.target.selectedIndex].text);
+  }
+});
+
+$('q').addEventListener('input', e => {
+  S.q = e.target.value;
+  if (S.view === 'overview' && S.q.trim()) S.view = 'products';
+  render();
+});
+
+$('btnTheme').onclick = () => {
+  const root = document.documentElement;
+  const dark = root.getAttribute('data-theme') === 'dark';
+  root.setAttribute('data-theme', dark ? 'light' : 'dark');
+  $('themeTxt').textContent = dark ? '深色视图' : '浅色视图';
+};
+
+$('btnFlow').onclick = () => $('flowMask').classList.add('on');
+$('scriptMask').addEventListener('click', e => { if (e.target.id === 'scriptMask') closeMasks(); });
+$('flowMask').addEventListener('click', e => { if (e.target.id === 'flowMask') closeMasks(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMasks(); });
+
+$('jsonFile').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const d = JSON.parse(await f.text());
+    if (d && d.cats){ Object.assign(DATA.cats, d.cats); S.cat = Object.keys(DATA.cats)[0]; render(); closeMasks(); toast('店铺 JSON 数据已载入工作台'); }
+    else throw 0;
+  } catch(_) { toast('JSON 结构需包含 cats 字段'); }
+  e.target.value = '';
+};
+
+render();
+</script>
+</body>
+</html>
